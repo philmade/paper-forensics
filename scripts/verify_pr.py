@@ -83,6 +83,25 @@ def main() -> int:
         for f in failures:
             print("  FAIL:", f)
         return 1
+
+    # Rebuild human-readable public ledger at AUDITS.md
+    lines = [
+        "# Public Audit Ledger",
+        "",
+        "Every row below passed automated schema validation, zero-intent linting, and sandboxed Python verification.",
+        "",
+        "| Target | Outcome | Title | Summary | Audit |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for af in audit_files:
+        slug = af.parent.name
+        p = json.loads(af.read_text(encoding="utf-8"))
+        title = str(p.get("title", "")).replace("|", "-")[:80]
+        summary = str(p.get("summary", "")).replace("|", "-")[:140]
+        lines.append(
+            f"| `{p.get('target', slug)}` | **{p.get('outcome', '')}** | {title} | {summary}... | [audit.json](audits/{slug}/audit.json) |"
+        )
+    (REPO_ROOT / "AUDITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0
 
 
