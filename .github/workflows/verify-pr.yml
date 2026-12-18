@@ -1,0 +1,17 @@
+name: Verify Paper Forensics PR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Run unit tests (detectors + cynical design tricks)
+        run: uv run pytest -q
+      - name: Verify all submitted audits, schemas, Recipes, and zero-intent rules
+        run: uv run scripts/verify_pr.py

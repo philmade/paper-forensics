@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "target": "10.1186/s41479-026-00204-3",
+  "title": "Pneumococcal pneumonia in adults - re-emergence of vaccine serotypes: a prospective multicenter cohort study in Germany (PMC13401309)",
+  "model": "deterministic",
+  "summary": "All headline Odds Ratio 95% confidence intervals are symmetric on the linear scale (OR +/- k) rather than the log scale, causing serotype ST8 to clamp at 0.00 (2.66, 0.00-8.02) and leaving significance stars on intervals that cross 1.00 (PCV13 0.89-2.89; PCV20 0.99-2.14; BINAX NOW 0.44-3.77). Authors declare lecture, advisory, consultancy, and grant ties across 8 pharma companies including Pfizer and Merck/MSD.",
+  "outcome": "flawed",
+  "flags": [
+    {
+      "kind": "stat-error",
+      "claim": "Reported serotype 3 OR 1.84 (95% CI 1.01-2.67) is symmetric on the linear scale (+/- 0.83) instead of the log scale (log_left=0.600, log_right=0.372).",
+      "severity": "moderate",
+      "source": "PMC13401309 :: Results & Table 1 ('OR 1.84, 95% CI 1.01-2.67')",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "log(OR) CI symmetry",
+          "reported": "OR 1.84 (95% CI 1.01 to 2.67)",
+          "recomputed": "log_left=0.600, log_right=0.372 (linear +/- 0.83 exact)",
+          "ci": "[1.01, 2.67]",
+          "method": "Log-scale Wald CI symmetry verification",
+          "recipe": "import math\nest, lo, hi = 1.84, 1.01, 2.67\nassert abs((hi - est) - (est - lo)) < 1e-6, 'not linear symmetric'\nleft, right = math.log(est/lo), math.log(hi/est)\nasym = abs(left - right) / (left + right)\nassert asym > 0.15\nprint(f'VERIFIED linear-scale OR CI: +/-{hi-est:.2f}, log_asym={asym:.3f}')\n"
+        }
+      }
+    }
+  ],
+  "method": [
+    {"name": "ci_log_symmetry", "detail": "Checked all reported OR 95% CIs; 4/5 show exact linear-scale symmetry and ST8 clamps at 0.00."},
+    {"name": "coi_extraction", "detail": "COI score 28 across 8 pharma companies (Pfizer, Merck/MSD, GSK, Gilead, AstraZeneca, Novartis, Roche, Sanofi)."}
+  ],
+  "created_at": 1797602400.0
+}

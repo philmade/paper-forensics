@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "target": "NCT00811798",
+  "title": "Safety Study of GSK Biologicals' Human Papillomavirus Vaccine (GSK-580299) in Healthy Female Subjects",
+  "model": "deterministic",
+  "summary": "ClinicalTrials.gov v2 posted results for this single-arm Cervarix 'Safety Study' (N=92) report serious_at_risk=92 alongside other_at_risk=0. GSK's own adverseEventsModule note confirms that only serious adverse events were assessed and no non-serious symptoms were collected.",
+  "outcome": "cannot-certify",
+  "flags": [
+    {
+      "kind": "denominator-unexplained",
+      "claim": "Cervarix Group: CT.gov safety denominators diverge 100% (serious_at_risk=92 vs other_at_risk=0); non-serious adverse events were not assessed in a trial titled Safety Study.",
+      "severity": "high",
+      "source": "NCT00811798 :: ClinicalTrials.gov v2 adverseEventsModule ('Only serious advers events have been assessed during the study and no other symptoms.')",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "CT.gov SAE vs Other-AE denominator parity",
+          "reported": "serious_at_risk=92, other_at_risk=0",
+          "recomputed": "abs_diff=92 (100.0% divergence)",
+          "method": "ClinicalTrials.gov v2 eventGroup at-risk parity check",
+          "recipe": "s_den, o_den = 92, 0\ndiff = abs(s_den - o_den)\nassert diff == 92 and o_den == 0\nprint('VERIFIED CT.gov Safety Study non-serious AE omission: 92 vs 0')\n"
+        }
+      }
+    }
+  ],
+  "method": [
+    {"name": "ctgov_ae_denominators", "detail": "Checked posted ClinicalTrials.gov v2 adverseEventsModule eventGroups."}
+  ],
+  "created_at": 1797602400.0
+}

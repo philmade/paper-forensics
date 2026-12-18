@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://paper-forensics.org/schemas/audit@1.json",
+  "title": "Paper Forensics Audit",
+  "description": "Standalone PR-verified schema for scientific paper and clinical trial forensic audits.",
+  "type": "object",
+  "required": ["schema_version", "target", "summary", "outcome", "flags", "method"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id":             {"type": "string"},
+    "target":         {"type": "string", "description": "DOI, PMCID, PMID, or NCT identifier"},
+    "title":          {"type": "string"},
+    "model":          {"type": "string", "description": "Engine or brain used (deterministic, claude, gemini, antigravity, ollama)"},
+    "summary":        {"type": "string"},
+    "outcome": {
+      "type": "string",
+      "enum": ["sound", "overstated", "unsupported", "inconclusive", "flawed", "cannot-certify"]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "claim", "severity", "source", "detail"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "table-mismatch",
+              "stat-error",
+              "synthetic-data",
+              "duplicate-data",
+              "design-trick",
+              "effect-not-robust",
+              "conclusion-unsupported",
+              "overstatement",
+              "denominator-unexplained",
+              "outcome-switching",
+              "coi-undisclosed",
+              "provenance-altered",
+              "assumption-contradicted",
+              "assumption-unverified"
+            ]
+          },
+          "claim":    {"type": "string"},
+          "severity": {"type": "string", "enum": ["low", "moderate", "high"]},
+          "source":   {"type": "string"},
+          "detail": {
+            "type": "object",
+            "required": ["integrity", "impact"],
+            "properties": {
+              "integrity": {"type": "string", "enum": ["sound", "moderate", "weak", "conflicted"]},
+              "impact":    {"type": "string", "enum": ["low", "moderate", "high"]},
+              "recomputed": {
+                "type": "object",
+                "required": ["statistic", "reported", "recomputed"],
+                "properties": {
+                  "statistic": {"type": "string"},
+                  "reported":  {"type": "string"},
+                  "recomputed":{"type": "string"},
+                  "ci":        {"type": "string"},
+                  "method":    {"type": "string"},
+                  "recipe":    {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {"kind": {"enum": ["stat-error", "table-mismatch", "effect-not-robust", "synthetic-data", "duplicate-data"]}},
+              "required": ["kind"]
+            },
+            "then": {
+              "properties": {"detail": {"required": ["integrity", "impact", "recomputed"]}}
+            }
+          }
+        ]
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "premise", "citation_status", "verdict", "load_bearing"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "consensus-premise",
+              "disease-model",
+              "comparator-validity",
+              "endpoint-surrogate",
+              "assay-measurement",
+              "causal-design",
+              "population-generalizability",
+              "statistical-model",
+              "window-definition"
+            ]
+          },
+          "premise":          {"type": "string"},
+          "citation_status":  {"type": "string", "enum": ["cited-verified", "cited-broken", "asserted-uncited", "implied"]},
+          "verdict":          {"type": "string", "enum": ["verified", "unverified", "contested", "contradicted", "market-blindspot"]},
+          "load_bearing":     {"type": "boolean"},
+          "market_blindspot": {"type": "boolean"},
+          "evidence_summary": {"type": "string"},
+          "source":           {"type": "string"}
+        }
+      }
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target"],
+        "properties": {
+          "target":      {"type": "string"},
+          "lead_type":   {"type": "string"},
+          "description": {"type": "string"},
+          "why":         {"type": "string"},
+          "strength":    {"type": "integer", "minimum": 1, "maximum": 5},
+          "status":      {"type": "string", "enum": ["open", "consumed", "blocked"]}
+        }
+      }
+    },
+    "needs_review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reason"],
+        "properties": {
+          "reason":         {"type": "string"},
+          "disclosures":    {"type": "array"},
+          "candidate_flag": {"type": "object"}
+        }
+      }
+    },
+    "method": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name":   {"type": "string"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "created_at": {"type": "number"}
+  }
+}

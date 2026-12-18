@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "target": "10.1186/s12879-025-11990-4",
+  "title": "Changing epidemiology of SARS-CoV-2 positivity rates in a diverse population of children and adults during variant evolution (PMC12607173)",
+  "model": "deterministic",
+  "summary": "Headline adjusted Odds Ratio for unvaccinated status (aOR 1.548, 95% CI 1.38 to 1.58) is severely asymmetric on both the linear scale (+0.032 vs -0.168) and the log scale (0.020 vs 0.115), pointing to an uncorrected transcription error next to two cleanly symmetric 2-decimal aORs.",
+  "outcome": "inconclusive",
+  "flags": [
+    {
+      "kind": "stat-error",
+      "claim": "Unvaccinated status aOR 1.548 (95% CI 1.38 to 1.58) is impossible under standard symmetric log-OR or linear-OR intervals (upper half-width 5.2x narrower than lower).",
+      "severity": "moderate",
+      "source": "PMC12607173 :: Results ('unvaccinated status (aOR 1.548, 95% CI 1.38, 1.58)')",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "log(aOR) CI symmetry",
+          "reported": "aOR 1.548 (95% CI 1.38 to 1.58)",
+          "recomputed": "log_left=0.115, log_right=0.020 (ratio 5.6x)",
+          "ci": "[1.38, 1.58]",
+          "method": "Log-scale Wald CI symmetry verification",
+          "recipe": "import math\nest, lo, hi = 1.548, 1.38, 1.58\nleft, right = math.log(est/lo), math.log(hi/est)\nasym = abs(left - right) / (left + right)\nassert asym > 0.50\nprint(f'VERIFIED impossible aOR CI: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')\n"
+        }
+      }
+    }
+  ],
+  "method": [
+    {"name": "ci_log_symmetry", "detail": "Verified all 6 extracted CIs; only unvaccinated status aOR fails symmetry."}
+  ],
+  "created_at": 1797602400.0
+}
