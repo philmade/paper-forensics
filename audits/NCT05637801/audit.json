@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "NCT05637801",
+  "target": "NCT05637801",
+  "title": "A Pivotal Study of Sensory Stimulation in Alzheimer's Disease (HOPE Study, Cognito Therapeutics Spectris AD)",
+  "model": "antigravity",
+  "summary": "Pivotal 12-month, double-blind, sham-controlled trial of 40 Hz light and sound stimulation (Spectris AD) in 673 biomarker-confirmed mild-to-moderate Alzheimer's patients (mITT-a N=663, MMSE 15-28). Top-line CTAD Nov 2026 results missed the registered primary endpoint (iADMARS) and all overall secondary endpoints. Prespecified mild-subgroup analyses (MMSE 21-28, n=395) still missed iADMARS (p=0.072) and objective patient MMSE (p=0.369), while reporting nominal slowing on caregiver-anchored ADCS-ADL (p=0.016), ADCS-iADL (p=0.034), and CDR-SB (p=0.004), even though CDR-SB is not listed among registered primary or secondary outcomes on ClinicalTrials.gov. Four protocol choices structurally weakened the overall readout: enrolling 268 moderate-AD patients (40.4%) while excluding standard-of-care memantine, building an unvalidated 50/50 composite around noisy 12-month MMSE after Phase 2 ADAS-Cog and amyloid PET failed, capping duration at 12 months, and keeping sham light/sound parameters secret as trade secrets.",
+  "outcome": "cannot-certify",
+  "flags": [
+    {
+      "kind": "outcome-switching",
+      "severity": "high",
+      "claim": "CTAD Nov 2026 headline results emphasize a 47% slowing on CDR-SB (nominal p=0.004) in the mild subgroup, but CDR-SB is not listed among the registered primary or secondary outcome measures on ClinicalTrials.gov NCT05637801.",
+      "source": "ClinicalTrials.gov NCT05637801 outcomesModule vs CTAD Nov 2026 topline presentation (Sabbagh, Kern, Zusterzeel, Hamilton)",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high"
+      }
+    },
+    {
+      "kind": "effect-not-robust",
+      "severity": "high",
+      "claim": "After missing the overall mITT-a primary endpoint (iADMARS) and all overall secondary endpoints, the prespecified mild subgroup (n=395) still missed iADMARS (p=0.072) and MMSE (p=0.369). None of the registered primary or secondary endpoints clears Bonferroni adjustment across 10 overall-plus-mild tests (alpha=0.005).",
+      "source": "CTAD Nov 2026 topline readout (NCT05637801)",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "Mild-subgroup multiplicity and caregiver vs objective split",
+          "reported": "Mild subgroup (n=395): iADMARS 42% (p=0.072), ADCS-ADL 56% (p=0.016), ADCS-iADL 53% (p=0.034), MMSE 29% (p=0.369), CDR-SB 47% (p=0.004).",
+          "recomputed": "0 of 4 registered primary/secondary endpoints clear Bonferroni alpha=0.005 across 10 tests; 100% of nominal p<0.05 signals come from caregiver-anchored scales while objective patient MMSE is p=0.369.",
+          "method": "Exact Bonferroni threshold (0.05/10 = 0.005) and outcome-type classification.",
+          "recipe": "p_reg = {'iADMARS': 0.072, 'ADCS-ADL': 0.016, 'ADCS-iADL': 0.034, 'MMSE': 0.369}\nassert all(p > 0.005 for p in p_reg.values())\nassert p_reg['iADMARS'] > 0.05 and p_reg['MMSE'] == 0.369\nprint('0 registered endpoints clear Bonferroni across 10 tests')\n"
+        }
+      }
+    },
+    {
+      "kind": "design-trick",
+      "severity": "moderate",
+      "claim": "HOPE enrolled 268 moderate-AD patients (40.4% of mITT-a, MMSE 15-20) while excluding active memantine within 30 days, even though memantine is standard-of-care therapy for moderate Alzheimer's disease, and paired this with a 12-month bespoke MMSE+ADCS-ADL composite (iADMARS) after Phase 2 OVERTURE (NCT03556280) missed ADAS-Cog and showed no amyloid PET reduction.",
+      "source": "ClinicalTrials.gov NCT05637801 eligibilityModule vs NCT03556280 outcomesModule",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high"
+      }
+    },
+    {
+      "kind": "assumption-unverified",
+      "severity": "high",
+      "claim": "Exact light and sound waveform parameters for the Spectris AD Sham headset are withheld as proprietary trade secrets on ClinicalTrials.gov and in prior publications (PMC10957179), preventing external verification of whether the sham was biologically inert or preserved caregiver blinding over 12 months of daily at-home use.",
+      "source": "ClinicalTrials.gov NCT05637801 armsInterventionsModule; Hajos et al. 2024 (PMC10957179)",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "comparator-validity",
+      "premise": "The proprietary Spectris AD Sham headset is both biologically inert and indistinguishable to patients and daily caregivers over 12 months.",
+      "citation_status": "asserted-uncited",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "Exact sham light/sound parameters are withheld as trade secrets. If sham delivers bright daily non-40 Hz light, circadian light therapy can dilute active-vs-sham separation; if noticeably dimmer or unmodulated, daily caregiver unblinding can inflate caregiver-anchored ADCS-ADL and CDR-SB scores while objective patient MMSE stays flat (p=0.369).",
+      "source": "ClinicalTrials.gov NCT05637801 armsInterventionsModule"
+    },
+    {
+      "category": "endpoint-surrogate",
+      "premise": "A 50/50 composite of MMSE and ADCS-ADL (iADMARS) is sensitive enough to detect disease modification at 12 months across mild-to-moderate Alzheimer's disease.",
+      "citation_status": "implied",
+      "verdict": "contradicted",
+      "load_bearing": true,
+      "evidence_summary": "MMSE showed high noise and failed to separate even in the mild subgroup (p=0.369), pulling the composite iADMARS to p=0.072 despite nominal ADCS-ADL slowing (p=0.016).",
+      "source": "CTAD Nov 2026 topline readout (NCT05637801)"
+    }
+  ],
+  "leads": [
+    {
+      "target": "PMC10957179",
+      "lead_type": "upstream-phase2-coi",
+      "description": "Phase 2 OVERTURE paper (Hajos et al. 2024, Frontiers in Neurology) where 12 of 14 authors were Cognito employees holding stock options and 2 of 14 were Pentara biostatistics contractors.",
+      "why": "Explains the origin of the iADMARS endpoint pivot after OVERTURE missed its registered ADAS-Cog primary and amyloid PET secondary.",
+      "strength": 5,
+      "status": "consumed"
+    },
+    {
+      "target": "NCT05637801-full-paper",
+      "lead_type": "missing-source-data",
+      "description": "Full peer-reviewed HOPE publication with participant/caregiver Bang Blinding Index, exact sham waveform parameters, adherence breakdown by mild vs moderate stratum, and ITT MRI/fluid biomarker tables.",
+      "why": "Required to separate active-sham dilution, caregiver unblinding, and moderate-AD washout.",
+      "strength": 5,
+      "status": "open"
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Full peer-reviewed HOPE manuscript, ClinicalTrials.gov results tables, sham waveform specifications, and caregiver blinding index have not yet been published following the Nov 2026 CTAD presentation. Executive and author COI map shows symmetric industry ties rather than unilateral competitor control: Cognito raised ~$233M equity (Morningside Ventures, FoundersX, ADDF, IAG Capital, Starbloom); sole ClinicalTrials.gov PI Robbert Zusterzeel is Cognito's Chief Clinical & Regulatory Officer (ex-FDA CDRH); CMO Ralph Kern (ex-Biogen SVP, ex-BrainStorm NurOwn CMO/President) and presenter Marwan Sabbagh (Barrow Neurological Institute; extensive Eisai/Biogen/Lilly/Roche and Cognito consulting) hold overlapping industry ties."
+    }
+  ],
+  "method": [
+    {
+      "name": "ctgov_v2_registry_audit",
+      "detail": "Fetched live ClinicalTrials.gov API v2 JSON for NCT05637801 (HOPE) and NCT03556280 (OVERTURE) to compare registered primary/secondary endpoints, eligibility exclusions (memantine ban), arm descriptions, and overall officials."
+    },
+    {
+      "name": "epmc_jats_coi_traversal",
+      "detail": "Ran engine.detectors.coi_traversal.fetch_and_parse_coi_jats against Europe PMC JATS XML for OVERTURE (PMC10957179) and recent open-access publications by HOPE authors (Sabbagh, Kern, Zusterzeel, Hamilton)."
+    },
+    {
+      "name": "multiplicity_and_subgroup_verification",
+      "detail": "Executed verify_hope_forensics.py checking cohort split (395 mild vs 268 moderate), Bonferroni threshold across 10 overall+mild tests, caregiver-vs-objective outcome split, and unregistered CDR-SB promotion."
+    }
+  ],
+  "created_at": 1798825700.0
+}
