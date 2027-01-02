@@ -10,7 +10,7 @@
     "id":             {"type": "string"},
     "target":         {"type": "string", "description": "DOI, PMCID, PMID, or NCT identifier"},
     "title":          {"type": "string"},
-    "model":          {"type": "string", "description": "Engine or brain used (deterministic, claude, gemini, antigravity, ollama)"},
+    "model":          {"type": "string", "description": "Model that drafted the audit: exact name and version, plus effort setting if known; or 'deterministic'. Reviewers go in second_check."},
     "summary":        {"type": "string"},
     "outcome": {
       "type": "string",
@@ -143,6 +143,38 @@
         "properties": {
           "name":   {"type": "string"},
           "detail": {"type": "string"}
+        }
+      }
+    },
+    "second_check": {
+      "type": "array",
+      "description": "Optional, self-reported. One entry for each review by a model or person other than the one that drafted the audit.",
+      "items": {
+        "type": "object",
+        "required": ["reviewer_type", "reviewer", "saw_draft_first", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "reviewer_type":   {"type": "string", "enum": ["model", "human"]},
+          "reviewer":        {"type": "string", "minLength": 1, "description": "Exact model name and version, plus effort setting if known; or a person's name or role"},
+          "saw_draft_first": {"type": "boolean", "description": "false only if the reviewer worked from the paper before seeing the draft audit"},
+          "result":          {"type": "string", "minLength": 1, "description": "What the review changed, or that it changed nothing"}
+        }
+      }
+    },
+    "sources_read": {
+      "type": "array",
+      "description": "Optional. What was opened for this audit, and what could not be.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "name", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "kind":    {"type": "string", "enum": ["article", "supplement", "registry", "data", "code", "other"]},
+          "name":    {"type": "string", "minLength": 1, "description": "Which item, e.g. 'Main article', 'Supplement 1', 'NCT03537508'"},
+          "version": {"type": "string", "minLength": 1, "description": "Which copy, e.g. 'publisher PDF', 'preprint v2', 'PMC reprint'"},
+          "status":  {"type": "string", "enum": ["full", "partial", "not-available", "not-opened"], "description": "How much was read. Use not-available for a missing or damaged file and give the reason in note."},
+          "url":     {"type": "string"},
+          "note":    {"type": "string"}
         }
       }
     },

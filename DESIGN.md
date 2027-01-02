@@ -2,7 +2,7 @@
 
 > **Simple is better than complex. Clarity is better than complexity.**
 
-`case.science` is the human reading layer for `philmade/paper-forensics`. Underneath, deterministic Python detectors, sandboxed CI recipes, and AI agents do the heavy mathematical work. On the surface, every screen obeys strict subtraction.
+`case.science` is the human reading layer for `philmade/paper-forensics`. Underneath, deterministic Python detectors, CI-run recipes, and AI agents do the heavy mathematical work. On the surface, every screen obeys strict subtraction.
 
 ## The four rules
 

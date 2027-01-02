@@ -52,7 +52,7 @@ def main() -> int:
             failures.append(f"{slug}: schema errors -> {errs}")
             continue
 
-        # Zero-intent check across summary, flags[].claim, and needs_review[].reason
+        # Zero-intent check across summary, flags[].claim, needs_review[].reason, and second_check[].result
         if _RE_INTENT.search(str(payload.get("summary", ""))):
             failures.append(f"{slug}: zero-intent violation in summary")
         for fl in payload.get("flags", []):
@@ -61,6 +61,9 @@ def main() -> int:
         for nr in payload.get("needs_review", []) or []:
             if isinstance(nr, dict) and _RE_INTENT.search(str(nr.get("reason", ""))):
                 failures.append(f"{slug}: zero-intent violation in needs_review: {nr.get('reason')}")
+        for sc in payload.get("second_check", []):
+            if _RE_INTENT.search(sc["result"]):
+                failures.append(f"{slug}: zero-intent violation in second_check: {sc['result']}")
 
         # Verify standalone recipe files under audits/<slug>/recipes/*.py
         for rf in sorted((af.parent / "recipes").glob("*.py")):
@@ -93,7 +96,7 @@ def main() -> int:
     lines = [
         "# Public Audit Ledger",
         "",
-        "Every row below passed automated schema validation, zero-intent linting, and sandboxed Python verification.",
+        "Every row below passed automated schema validation, zero-intent linting, and Python recipe verification.",
         "",
         "| Target | Outcome | Title | Summary | Audit |",
         "| :--- | :--- | :--- | :--- | :--- |",

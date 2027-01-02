@@ -1,4 +1,4 @@
-"""Standalone persistent storage, schema validation, and sandboxed Recipe verifier."""
+"""Standalone persistent storage, schema validation, and subprocess Recipe verifier."""
 
 from __future__ import annotations
 

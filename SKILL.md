@@ -37,7 +37,7 @@ Use consistent `outcome` values in `audit.json`:
 
 Flag `severity`: **`high`** (changes a headline conclusion or decision threshold), **`moderate`** (material internal discrepancy or design bias that weakens interpretation), **`low`** (minor transcription/rounding slip that does not change conclusions).
 
-**Independent second check (recommended):** Before opening a PR, have a second model (ideally from a different provider) or human review the paper independently and try to disprove each flag. Record the exact model/version used in `model` and note what holds up alongside what broke.
+**Independent second check (recommended):** Before opening a PR, have a second model (ideally from a different provider) or human review the paper independently and try to disprove each flag. Record the exact model/version that drafted the audit in `model`, and note what holds up alongside what broke. Record each review in `second_check`, and the articles, supplements, registries and data you opened (or could not open) in `sources_read`. Both fields are optional.
 
 ## Submitting an audit PR
 
@@ -47,7 +47,7 @@ uv run pytest -q
 uv run scripts/verify_pr.py
 ```
 
-Open a Pull Request with `audits/<slug>/audit.json` and `audits/<slug>/recipes/*.py`. CI automatically validates the schema, executes every Recipe in a sandbox, checks the zero-intent linter, and rebuilds `registry/audits.db` on merge.
+Open a Pull Request with `audits/<slug>/audit.json` and `audits/<slug>/recipes/*.py`. CI automatically validates the schema, executes every Recipe in a subprocess with a 10-second timeout, checks the zero-intent linter, and rebuilds `AUDITS.md` and `site/feed.json` on merge.
 
 ### Submitting on behalf of a signed-in `case.science` user (no `gh` CLI needed)
 

@@ -6,7 +6,7 @@ Works backwards from exact Methods signatures of legal, protocol-compliant bias:
   1C. Composite primary endpoint padding (soft surrogate bundled with death/hospitalization)
 
 Every hit runs `engine/detectors/design_tricks.py` + `coi_traversal.py` and verifies
-any attached counterfactual 0%-placebo Recipe in a subprocess sandbox.
+any attached counterfactual 0%-placebo Recipe in a subprocess.
 """
 
 from __future__ import annotations
